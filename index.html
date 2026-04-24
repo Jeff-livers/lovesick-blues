@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lovesick Blues</title>
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    img {
+      display: block;
+      height: 100%;
+    }
+
+    .play-btn {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #000;
+      border: none;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-btn svg {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      img {
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <img src="Images/Brett+Allen+Johnson_In+a+Land+of+Sage+and+Mesas_oil_40x40s.webp" alt="Brett Allen Johnson, In a Land of Sage and Mesas" />
+
+  <button class="play-btn" id="playBtn" aria-label="Play">
+    <svg id="playIcon" width="36" height="40" viewBox="0 0 36 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 2 L34 20 L4 38 Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+    </svg>
+    <svg id="pauseIcon" width="36" height="40" viewBox="0 0 36 40" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+      <rect x="4" y="2" width="10" height="36" rx="2" fill="#fff" />
+      <rect x="22" y="2" width="10" height="36" rx="2" fill="#fff" />
+    </svg>
+  </button>
+
+  <audio id="audio" src="Hank Williams - Lovesick Blues.mp3"></audio>
+
+  <script>
+    const btn = document.getElementById('playBtn');
+    const audio = document.getElementById('audio');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        playIcon.style.display = 'none';
+        pauseIcon.style.display = 'block';
+      } else {
+        audio.pause();
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      playIcon.style.display = 'block';
+      pauseIcon.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
