@@ -1,1 +1,1 @@
-[# lovesick-blues](https://lovesick-blues.pages.dev/)
+# [lovesick-blues](https://lovesick-blues.pages.dev/)
